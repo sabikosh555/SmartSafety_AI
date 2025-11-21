@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>YOLOv8 Object Detection</title>
+    <style>
+        /* ---------------- GLOBAL ---------------- */
+        body {
+            margin: 0;
+            font-family: "Poppins", Helvetica, sans-serif;
+            background: linear-gradient(135deg, #6C63FF 0%, #53C8FF 100%);
+            color: #222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Floating BG */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #ffc663, #5387ff, #6bffb3, #6C63FF);
+            background-size: 400% 400%;
+            animation: gradientMove 14s ease infinite;
+            filter: blur(40px);
+            opacity: 0.85;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 30px;
+            background: rgba(25, 25, 35, 0.55);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            position: sticky;
+            top: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 55px;
+            border-radius: 8px;
+        }
+
+        .logo h2 {
+            color: white;
+            margin-left: 12px;
+            font-size: 26px;
+            letter-spacing: 1px;
+        }
+
+        .nav-links ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links ul li a {
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .nav-links ul li a:hover {
+            background: rgba(255,255,255,0.25);
+        }
+
+        /* ---------------- HEADER ---------------- */
+        .section-title {
+            margin-top: 40px;
+            text-align: center;
+            color: white;
+            font-size: 42px;
+            font-weight: 700;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.25);
+        }
+
+        /* ---------------- VIDEO ---------------- */
+        .video-container {
+            margin: 40px auto;
+            width: 900px;
+            max-width: 90%;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .video-container img {
+            width: 100%;
+            display: block;
+        }
+
+        /* ---------------- FORM ---------------- */
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 60px;
+        }
+
+        .custom-file-input {
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 2px solid rgba(255,255,255,0.5);
+            background: rgba(255,255,255,0.2);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .custom-file-input:hover {
+            background: rgba(255,255,255,0.35);
+            border-color: rgba(255,255,255,0.8);
+        }
+
+        .btnCustom {
+            padding: 12px 25px;
+            border-radius: 12px;
+            border: none;
+            font-size: 18px;
+            background-color: #6C63FF;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btnCustom:hover {
+            background-color: #53C8FF;
+        }
+
+</style>
+    </style>
+</head>
+<body>
+
+<div class="floating-bg"></div>
+
+<!-- NAVBAR -->
+<div class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+        <h2>SmartSafety AI</h2>
+    </div>
+    <div class="nav-links">
+        <ul>
+            <li><a href="/home">Басты бет</a></li>
+            <li><a href="/FrontPage">Видео/Сурет</a></li>
+            <li><a href="/webcam">Онлайн камера</a></li>
+        </ul>
+    </div>
+</div>
+
+<!-- VIDEO -->
+<div class="video-container">
+    <img src="{{ url_for('video') }}" alt="Uploaded Video">
+</div>
+
+<!-- UPLOAD FORM -->
+<form class="upload-form" method="POST" enctype="multipart/form-data">
+    {{ form.hidden_tag() }}
+    {{ form.file(class_="custom-file-input") }}
+    <button type="submit" name="favorite" value="x" class="btnCustom">Submit</button>
+</form>
+
+</body>
+</html>

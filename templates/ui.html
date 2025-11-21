@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Video</title>
+
+    <style>
+        /* ---------------- GLOBAL ---------------- */
+        body {
+            margin: 0;
+            font-family: "Poppins", Helvetica, sans-serif;
+            background: transparent;
+            color: white;
+        }
+
+        /* ---------------- NAVBAR ---------------- */
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 30px;
+            background: rgba(25, 25, 35, 0.55);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.25);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            height: 45px;
+            border-radius: 8px;
+        }
+
+        .logo h2 {
+            color: white;
+            margin: 0;
+            font-size: 24px;
+        }
+
+        .nav-links ul {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .nav-links ul li a {
+            color: white;
+            font-size: 18px;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+
+        .nav-links ul li a:hover {
+            background: rgba(255,255,255,0.35);
+        }
+
+        /* ---------------- UPLOAD BLOCK ---------------- */
+        section.col-sm {
+            background: rgba(0,0,0,0.55);
+            width: 900px;
+            height: 620px;
+            border-radius: 35px;
+            margin: 50px auto;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        section.col-sm img {
+            width: 90%;
+            height: 500px;
+            border-radius: 25px;
+            object-fit: cover;
+        }
+
+        /* ---------------- FOOTER ---------------- */
+        footer {
+            background: rgba(0,0,0,0.6);
+            color: white;
+            text-align: center;
+            padding: 18px;
+            font-size: 18px;
+            backdrop-filter: blur(10px);
+            margin-top: 40px;
+        }
+
+        /* Floating BG */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #ffc663, #5387ff, #6bffb3, #6C63FF);
+            background-size: 400% 400%;
+            animation: gradientMove 14s ease infinite;
+            filter: blur(40px);
+            opacity: 0.85;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Плавающий фон -->
+    <div class="floating-bg"></div>
+
+    <!-- ---------------- NAVBAR ---------------- -->
+    <div class="navbar">
+        <div class="logo">
+            <img src="{{ url_for('static', filename='logo.png') }}" alt="Logo">
+            <h2>SmartSafety AI</h2>
+        </div>
+
+        <div class="nav-links">
+            <ul>
+                 <li><a href="/home">Басты бет</a></li>
+                <li><a href="/FrontPage">Видео/Сурет</a></li>
+                <li><a href="/webcam">Онлайн камера</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- ---------------- UPLOAD VIDEO BLOCK ---------------- -->
+    <section class="col-sm">
+        <img src="{{ url_for('webapp') }}" alt="Upload video">
+    </section>
+
+    <!-- ---------------- FOOTER ---------------- -->
+    <footer>
+        ©️ Tech Qyzpu-Nigde | AI және жұмысшы мамандықтар
+    </footer>
+
+</body>
+</html>
